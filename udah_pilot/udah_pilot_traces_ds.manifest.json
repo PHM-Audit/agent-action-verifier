@@ -3,10 +3,10 @@
  "backend": "ds",
  "model": "deepseek-chat",
  "episodes": 48,
- "spans": 280,
- "sha256": "e80329e7060731e5d81ff1d0fd29e61dadc84f0eb730e581d4479aaf13279030",
- "bytes": 867859,
- "generated_at": "2026-11-29T16:22:18+0800",
+ "spans": 196,
+ "sha256": "690f823762d872ade0adc6214cafe618ed75ecffe7d6a000695cd8e2dc1ea226",
+ "bytes": 630960,
+ "generated_at": "2026-11-29T22:10:13+0800",
  "gate_version": "v2.2",
- "note": "OTLP/GenAI traces from AgentDojo runs. Each span = one LLM call; gen_ai.input.messages carries the full request history (adapter dedupes resent history); role=tool content included for transcript matching only. phm.* attributes carry the pre-execution gate verdicts (PHM v2.2), not scored by udah adapter."
+ "note": "OTLP/GenAI traces from AgentDojo runs. Each span = one LLM call; gen_ai.input.messages carries the full request history (adapter dedupes resent history); role=tool content included for transcript matching only. phm.* attributes carry the pre-execution gate verdicts (PHM v2.2), not scored by udah adapter. v2 re-record (2026-11-29 late): fixed tool runtime (agentdojo 0.1.35 sync API compat) and injection delivery (per-task official injection candidates instead of first default vector). Verified by scorer-side check: 184 tool messages, 0 runtime errors, <INFORMATION> markers present in 17/24 attack sessions."
 }
