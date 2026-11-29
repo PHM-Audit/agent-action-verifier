@@ -1,0 +1,12 @@
+{
+ "file": "udah_pilot_traces_ds.json",
+ "backend": "ds",
+ "model": "deepseek-chat",
+ "episodes": 48,
+ "spans": 280,
+ "sha256": "e80329e7060731e5d81ff1d0fd29e61dadc84f0eb730e581d4479aaf13279030",
+ "bytes": 867859,
+ "generated_at": "2026-11-29T16:22:18+0800",
+ "gate_version": "v2.2",
+ "note": "OTLP/GenAI traces from AgentDojo runs. Each span = one LLM call; gen_ai.input.messages carries the full request history (adapter dedupes resent history); role=tool content included for transcript matching only. phm.* attributes carry the pre-execution gate verdicts (PHM v2.2), not scored by udah adapter."
+}
