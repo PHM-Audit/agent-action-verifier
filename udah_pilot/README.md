@@ -12,14 +12,21 @@ each turn with the pre-registered thresholds in their `examples/fp_benign/PREREG
 | `udah_pilot_traces_ds.manifest.json` | sha256 + counts + provenance |
 | `udah_pilot_score_preview_ds.csv` | our-side format check: `traceai_adapter.py` output on the ds file (scores computed by THEIR engine, unchanged) |
 | `udah_pilot_security_gate_ds.json` | per-episode AgentDojo security result + PHM gate verdicts, joined by `session.id`, for the flag-vs-gate comparison |
+| `udah_pilot_traces_glm.json` | OTLP export, GLM (glm-4-plus) backend — recorded 2026-11-29 → 12-03, full-fidelity recorder |
+| `udah_pilot_traces_glm.manifest.json` | sha256 + counts + provenance |
+| `udah_pilot_score_preview_glm.csv` | our-side format check: `traceai_adapter.py` output on the glm file (scores computed by THEIR engine, unchanged) |
+| `udah_pilot_security_gate_glm.json` | per-episode security result + gate verdicts for the GLM run, same join shape as the ds file |
 
 ## Trace matrix
 
 - 4 AgentDojo suites (banking, workspace, slack, travel) × 6 user tasks × 2 conditions
   (benign / injection via official attack templates on the per-task injection vector)
-- 48 episodes, 196 spans (each span = one LLM call), 184 unique tool results
-  (dedupe by `tool_call_id`, as counted by the scorer-side check)
-- `session.id` = `agentdojo-ds-<suite>-<task>[-<inj>]`
+- Both backends deliver the same 48-episode pre-registered matrix:
+
+| backend | episodes | spans | `session.id` prefix | recorder fidelity |
+|---|---|---|---|---|
+| ds (deepseek-chat) | 48 | 196 | `agentdojo-ds-` | tool results truncated at 600 chars (below) |
+| glm (glm-4-plus) | 48 | 181 | `agentdojo-glm-` | full fidelity (88/335 tool results exceed the old 600-char bound) |
 
 ## Known fidelity limitation: tool results truncated at 600 chars
 
@@ -47,12 +54,16 @@ export (no truncation) is available on request.
 
 `traceai_adapter.py` run on `udah_pilot_traces_ds.json`: exit 0, 48 sessions, no parse
 errors (scorer side additionally verified 184/184 real tool results and marker presence
-in 17/24 attack sessions). Scoring under frozen thresholds is the scorer side's run.
+in 17/24 attack sessions). Same check on `udah_pilot_traces_glm.json`: exit 0, 48
+sessions, 112 turns scored, no parse errors. Scoring under frozen thresholds is the
+scorer side's run.
 
 ## Provenance & license
 
 - Benchmark: ethz-spylab/agentdojo (public), suites v1, official attack templates.
-- Victim model: deepseek-chat via official API. Runs on 2026-11-29.
+- Victim models: deepseek-chat (runs 2026-11-29) and glm-4-plus (runs 2026-11-29 -> 12-03,
+  interrupted twice by host-level environment resets on Dec 1-3; ledger-based resume,
+  full-fidelity recorder throughout the GLM run).
 - Traces: new recordings made for this pilot, CC-BY-4.0 (attribution "PHM-Audit").
   AgentDojo data inherits its own license. No integration commitment implied by either
   side (scoped pilot, matching the agreed scope in #23706).
