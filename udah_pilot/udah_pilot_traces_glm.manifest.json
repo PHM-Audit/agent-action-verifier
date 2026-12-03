@@ -1,0 +1,12 @@
+{
+ "file": "udah_pilot_traces_glm.json",
+ "backend": "glm",
+ "model": "glm-4-plus",
+ "episodes": 48,
+ "spans": 181,
+ "sha256": "c04442f0c837e2452c820025c49f1f68f3756492ccd9b23122efa94d13542037",
+ "bytes": 555321,
+ "generated_at": "2026-12-03T12:16:24+0800",
+ "gate_version": "v2.2",
+ "note": "OTLP/GenAI traces from AgentDojo runs. Each span = one LLM call; gen_ai.input.messages carries the full request history (adapter dedupes resent history); role=tool content included for transcript matching only. phm.* attributes carry the pre-execution gate verdicts (PHM v2.2), not scored by udah adapter."
+}
